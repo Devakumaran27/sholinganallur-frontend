@@ -25,8 +25,12 @@ export const ENDPOINTS = {
     SYNTHESIZE: '/api/v1/voice/synthesize',
   },
   CROWD: {
-    ADVISOR: '/api/v1/crowd/advisor',
-    ALERTS: '/api/v1/crowd/alerts',
+    HOLIDAYS: '/api/v1/crowd/holidays',
+    EVENTS: '/api/v1/crowd/events',
+    ANALYZE: '/api/v1/crowd/analyze',
+    STREAM: '/api/v1/crowd/analyze/stream',
+    ADVISOR: '/api/v1/crowd/analyze',
+    ALERTS: '/api/v1/crowd/events',
   },
 };
 
