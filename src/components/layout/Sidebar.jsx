@@ -15,6 +15,7 @@ import {
   LogIn,
   LogOut,
   User,
+  Puzzle,
 } from 'lucide-react';
 import { useAuth } from '../../hooks/useAuth';
 import { signOut } from '../../services/authService';
@@ -26,6 +27,7 @@ export const NAVIGATION_ITEMS = [
   { name: 'AI Chat', path: '/chat', icon: MessageSquare, badge: 'RAG' },
   { name: 'Voice Assistant', path: '/voice', icon: Mic, badge: 'Tamil' },
   { name: 'Crowd Advisor', path: '/crowd-advisor', icon: Users, badge: 'AI' },
+  { name: 'Plugins', path: '/plugins', icon: Puzzle, badge: 'New' },
 ];
 
 export default function Sidebar({ isOpen, onClose }) {

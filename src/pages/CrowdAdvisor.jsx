@@ -14,9 +14,11 @@ import {
   CheckCircle2,
   Radio,
   ExternalLink,
+  Key,
 } from 'lucide-react';
 import PageHeader from '../components/common/PageHeader';
 import StatusBadge from '../components/common/StatusBadge';
+import CalendarificApiKeyModal from '../components/crowd/CalendarificApiKeyModal';
 import {
   analyzeCrowdRisk,
   fetchEvents,
@@ -48,6 +50,7 @@ export default function CrowdAdvisor() {
   const [corridor, setCorridor] = useState('OMR IT Corridor');
   const [timeOfDay, setTimeOfDay] = useState('09:30');
   const [streamingEnabled, setStreamingEnabled] = useState(true);
+  const [isApiKeyModalOpen, setIsApiKeyModalOpen] = useState(false);
 
   // Data states
   const [loading, setLoading] = useState(false);
@@ -180,6 +183,16 @@ export default function CrowdAdvisor() {
         title="Event & Festival Crowd Advisor"
         description="Deterministic crowd-risk indicators and AI travel guidance for Chennai corridors and Sholinganallur routes."
         badge={<StatusBadge variant="success">Active (Phase 8)</StatusBadge>}
+        actions={
+          <button
+            type="button"
+            onClick={() => setIsApiKeyModalOpen(true)}
+            className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold bg-white border border-slate-300 text-slate-700 hover:bg-slate-50 hover:text-slate-900 transition shadow-sm"
+          >
+            <Key className="w-4 h-4 text-amber-600" />
+            <span>Get Calendarific API Key</span>
+          </button>
+        }
       />
 
       {/* Mandatory Regulatory Disclaimer Banner */}
@@ -508,6 +521,12 @@ export default function CrowdAdvisor() {
           </div>
         )}
       </div>
+
+      {/* Calendarific API Key Help Modal */}
+      <CalendarificApiKeyModal
+        isOpen={isApiKeyModalOpen}
+        onClose={() => setIsApiKeyModalOpen(false)}
+      />
     </div>
   );
 }

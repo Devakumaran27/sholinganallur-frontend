@@ -34,6 +34,7 @@ const PROTECTED_ENDPOINTS = [
   '/api/v1/chat/ask',
   '/api/v1/rag/search',
   '/api/v1/crowd',
+  '/api/v1/plugins',
 ];
 
 /**

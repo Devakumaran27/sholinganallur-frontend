@@ -8,6 +8,7 @@ import JourneyPlanner from './pages/JourneyPlanner';
 import AIChat from './pages/AIChat';
 import VoiceAssistant from './pages/VoiceAssistant';
 import CrowdAdvisor from './pages/CrowdAdvisor';
+import Plugins from './pages/Plugins';
 import Login from './pages/Login';
 import Signup from './pages/Signup';
 import ForgotPassword from './pages/ForgotPassword';
@@ -62,6 +63,14 @@ export default function App() {
                 element={
                   <ProtectedRoute>
                     <CrowdAdvisor />
+                  </ProtectedRoute>
+                }
+              />
+              <Route
+                path="/plugins"
+                element={
+                  <ProtectedRoute>
+                    <Plugins />
                   </ProtectedRoute>
                 }
               />
